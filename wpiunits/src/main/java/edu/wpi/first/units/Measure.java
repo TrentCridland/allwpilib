@@ -109,6 +109,15 @@ public interface Measure<U extends Unit> extends Comparable<Measure<U>> {
   }
 
   /**
+   * Absolute value of measure.
+   *
+   * @return the absolute value of this measure
+   */
+  default Measure<U> abs() {
+    return this.times(Math.copySign(1.0, this.magnitude()));
+  }
+
+  /**
    * Take the sign of another measure.
    *
    * @param other measure from which to take sign
